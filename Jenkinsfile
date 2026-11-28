@@ -10,20 +10,20 @@ pipeline {
   } // EndPipOptions
   stages {
     stage('Clean Workspace') {
-        steps {
-            cleanWs()
-        } // EndStepsCleanWS
+      steps {
+        cleanWs()
+      } // EndStepsCleanWS
     } // EndStageCleanWS
     stage('Clone Project') {
-        steps {
-            checkout scm
-        } // EndStepsCloneProject
+      steps {
+        checkout scm
+      } // EndStepsCloneProject
     } // EndStageCloneProject
     stage('SETUP-Infrastructure') {
-        steps {
-            sh 'chmod +x -R $SCRIPTS_FOLDER'
-            sh '$SCRIPTS_FOLDER/coilifecycles/coi-setup.sh'
-        } // EndStepsSETUPINF
+      steps {
+        sh 'chmod +x -R $SCRIPTS_FOLDER'
+        sh '$SCRIPTS_FOLDER/coilifecycles/coi-setup.sh'
+      } // EndStepsSETUPINF
     } // EndStageSETUPInf
     stage('Stage 0') {
       failFast false
@@ -59,7 +59,7 @@ pipeline {
           steps {
             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
               sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobd 0 http://tjobd-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobd 0 http://tjobd-api-gateway:8080 "TestVets#listVeterinaries"'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobd 0 http://tjobd-api-gateway:8080 "TestVets#listVeterinaries,TestNavigation#navigationFrontend"'
             }// EndExecutionStageErrortjobd
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobd 0'
           }// EndStepstjobd
@@ -68,13 +68,13 @@ pipeline {
           steps {
             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
               sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobe 0 http://tjobe-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobe 0 http://tjobe-api-gateway:8080 "TestApiOwners#testAPICreateOwner,TestApiGateway#testAPIGatewayOwnerFields,TestApiOwners#testAPIUpdateOwner"'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobe 0 http://tjobe-api-gateway:8080 "TestApiOwners#testAPIListOwners"'
             }// EndExecutionStageErrortjobe
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobe 0'
           }// EndStepstjobe
         }// EndStagetjobe
-} // End Parallel
-} // End Stage
+      } // End Parallel
+    } // End Stage
     stage('Stage 1') {
       failFast false
       parallel {
@@ -87,11 +87,11 @@ pipeline {
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobf 1'
           }// EndStepstjobf
         }// EndStagetjobf
-        stage('tjobg IdResource: frontend gateway web-browser ') {
+        stage('tjobg IdResource: gateway owner ') {
           steps {
             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
               sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobg 1 http://tjobg-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobg 1 http://tjobg-api-gateway:8080 "TestNavigation#navigationFrontend"'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobg 1 http://tjobg-api-gateway:8080 "TestApiOwners#testAPICreateOwner,TestApiGateway#testAPIGatewayOwnerFields,TestApiOwners#testAPIUpdateOwner"'
             }// EndExecutionStageErrortjobg
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobg 1'
           }// EndStepstjobg
@@ -114,8 +114,8 @@ pipeline {
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobi 1'
           }// EndStepstjobi
         }// EndStagetjobi
-} // End Parallel
-} // End Stage
+      } // End Parallel
+    } // End Stage
     stage('Stage 2') {
       failFast false
       parallel {
@@ -137,37 +137,28 @@ pipeline {
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobk 2'
           }// EndStepstjobk
         }// EndStagetjobk
-        stage('tjobl IdResource: gateway owner ') {
-          steps {
-            catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobl 2 http://tjobl-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobl 2 http://tjobl-api-gateway:8080 "TestApiOwners#testAPIListOwners"'
-            }// EndExecutionStageErrortjobl
-            sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobl 2'
-          }// EndStepstjobl
-        }// EndStagetjobl
-} // End Parallel
-} // End Stage
+      } // End Parallel
+    } // End Stage
     stage('TEARDOWN-Infrastructure') {
       steps {
-          sh '$SCRIPTS_FOLDER/coilifecycles/coi-teardown.sh'
+        sh '$SCRIPTS_FOLDER/coilifecycles/coi-teardown.sh'
       } // EndStepsTearDownInf
     } // EndStageTearDown
     stage('Usage-Profile') {
       steps {
-          catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
-              sh '$SCRIPTS_FOLDER/generateusageprofile.sh'
-          }
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          sh '$SCRIPTS_FOLDER/generateusageprofile.sh'
+        }
       } // EndStepsUsageProfile
     } // EndStageUsageProfile
-} // EndStagesPipeline
-post {
+  } // EndStagesPipeline
+  post {
     always {
-        archiveArtifacts artifacts: 'artifacts/*.csv', onlyIfSuccessful: true
-        archiveArtifacts artifacts: 'artifacts/usageprofile/*.html', allowEmptyArchive: true
-        publishHTML(target: [reportDir: 'artifacts/usageprofile', reportFiles: 'usageprofile.html', reportName: 'RETORCH Usage Profile', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: true])
-        archiveArtifacts artifacts: 'target/testlogs/**/*.*', onlyIfSuccessful: false
-        archiveArtifacts artifacts: 'target/containerlogs/**/*.*', onlyIfSuccessful: false
+      archiveArtifacts artifacts: 'artifacts/*.csv', onlyIfSuccessful: true
+      archiveArtifacts artifacts: 'artifacts/usageprofile/*.html', allowEmptyArchive: true
+      publishHTML(target: [reportDir: 'artifacts/usageprofile', reportFiles: 'usageprofile.html', reportName: 'RETORCH Usage Profile', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: true])
+      archiveArtifacts artifacts: 'target/testlogs/**/*.*', onlyIfSuccessful: false
+      archiveArtifacts artifacts: 'target/containerlogs/**/*.*', onlyIfSuccessful: false
     }// EndAlways
-} // EndPostActions
+  } // EndPostActions
 } // EndPipeline

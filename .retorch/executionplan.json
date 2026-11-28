@@ -21,38 +21,38 @@
     "id" : "tjobd",
     "stage" : 0,
     "resources" : [ "frontend", "gateway", "vet", "web-browser" ],
-    "tests" : [ "TestVets#listVeterinaries" ],
+    "tests" : [ "TestVets#listVeterinaries", "TestNavigation#navigationFrontend" ],
     "predecessors" : [ ]
   }, {
     "id" : "tjobe",
     "stage" : 0,
     "resources" : [ "gateway", "owner" ],
-    "tests" : [ "TestApiOwners#testAPICreateOwner", "TestApiGateway#testAPIGatewayOwnerFields", "TestApiOwners#testAPIUpdateOwner" ],
+    "tests" : [ "TestApiOwners#testAPIListOwners" ],
     "predecessors" : [ ]
   }, {
     "id" : "tjobf",
     "stage" : 1,
     "resources" : [ "frontend", "owner", "web-browser" ],
     "tests" : [ "TestOwners#createNewPetOwner" ],
-    "predecessors" : [ "tjoba" ]
+    "predecessors" : [ "tjobb" ]
   }, {
     "id" : "tjobg",
     "stage" : 1,
-    "resources" : [ "frontend", "gateway", "web-browser" ],
-    "tests" : [ "TestNavigation#navigationFrontend" ],
-    "predecessors" : [ "tjobb" ]
+    "resources" : [ "gateway", "owner" ],
+    "tests" : [ "TestApiOwners#testAPICreateOwner", "TestApiGateway#testAPIGatewayOwnerFields", "TestApiOwners#testAPIUpdateOwner" ],
+    "predecessors" : [ "tjobd" ]
   }, {
     "id" : "tjobh",
     "stage" : 1,
     "resources" : [ "gateway", "owner", "pet" ],
     "tests" : [ "TestApiPets#testAPICreatePet", "TestApiPets#testAPIUpdatePet" ],
-    "predecessors" : [ "tjobd" ]
+    "predecessors" : [ "tjobc" ]
   }, {
     "id" : "tjobi",
     "stage" : 1,
     "resources" : [ "gateway", "owner", "pet", "visit" ],
     "tests" : [ "TestApiVisits#testAPICreateVisit", "TestApiGateway#testAPIGatewayOwnerHasPetsWithVisits", "TestApiVisits#testAPIGetVisitsForMultiplePets", "TestApiVisits#testAPIVisitListStructure" ],
-    "predecessors" : [ "tjobc" ]
+    "predecessors" : [ "tjoba" ]
   }, {
     "id" : "tjobj",
     "stage" : 2,
@@ -65,11 +65,5 @@
     "resources" : [ "gateway", "vet" ],
     "tests" : [ "TestApiVets#testAPIGetVetList" ],
     "predecessors" : [ "tjobh" ]
-  }, {
-    "id" : "tjobl",
-    "stage" : 2,
-    "resources" : [ "gateway", "owner" ],
-    "tests" : [ "TestApiOwners#testAPIListOwners" ],
-    "predecessors" : [ "tjobg" ]
   } ]
 }
