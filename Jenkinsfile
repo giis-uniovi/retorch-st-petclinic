@@ -64,52 +64,52 @@ pipeline {
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobd 0'
           }// EndStepstjobd
         }// EndStagetjobd
-        stage('tjobe IdResource: gateway owner ') {
-          steps {
-            catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobe 0 http://tjobe-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobe 0 http://tjobe-api-gateway:8080 "TestApiOwners#testAPIListOwners"'
-            }// EndExecutionStageErrortjobe
-            sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobe 0'
-          }// EndStepstjobe
-        }// EndStagetjobe
       } // End Parallel
     } // End Stage
     stage('Stage 1') {
       failFast false
       parallel {
-        stage('tjobf IdResource: frontend owner web-browser ') {
+        stage('tjobe IdResource: frontend owner web-browser ') {
+          steps {
+            catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobe 1 http://tjobe-api-gateway:8080'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobe 1 http://tjobe-api-gateway:8080 "TestOwners#createNewPetOwner"'
+            }// EndExecutionStageErrortjobe
+            sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobe 1'
+          }// EndStepstjobe
+        }// EndStagetjobe
+        stage('tjobf IdResource: gateway owner ') {
           steps {
             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
               sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobf 1 http://tjobf-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobf 1 http://tjobf-api-gateway:8080 "TestOwners#createNewPetOwner"'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobf 1 http://tjobf-api-gateway:8080 "TestApiOwners#testAPICreateOwner,TestApiGateway#testAPIGatewayOwnerFields,TestApiOwners#testAPIUpdateOwner"'
             }// EndExecutionStageErrortjobf
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobf 1'
           }// EndStepstjobf
         }// EndStagetjobf
-        stage('tjobg IdResource: gateway owner ') {
+        stage('tjobg IdResource: gateway owner pet ') {
           steps {
             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
               sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobg 1 http://tjobg-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobg 1 http://tjobg-api-gateway:8080 "TestApiOwners#testAPICreateOwner,TestApiGateway#testAPIGatewayOwnerFields,TestApiOwners#testAPIUpdateOwner"'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobg 1 http://tjobg-api-gateway:8080 "TestApiPets#testAPICreatePet,TestApiPets#testAPIUpdatePet"'
             }// EndExecutionStageErrortjobg
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobg 1'
           }// EndStepstjobg
         }// EndStagetjobg
-        stage('tjobh IdResource: gateway owner pet ') {
+        stage('tjobh IdResource: gateway owner pet visit ') {
           steps {
             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
               sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobh 1 http://tjobh-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobh 1 http://tjobh-api-gateway:8080 "TestApiPets#testAPICreatePet,TestApiPets#testAPIUpdatePet"'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobh 1 http://tjobh-api-gateway:8080 "TestApiVisits#testAPICreateVisit,TestApiGateway#testAPIGatewayOwnerHasPetsWithVisits,TestApiVisits#testAPIGetVisitsForMultiplePets,TestApiVisits#testAPIVisitListStructure"'
             }// EndExecutionStageErrortjobh
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobh 1'
           }// EndStepstjobh
         }// EndStagetjobh
-        stage('tjobi IdResource: gateway owner pet visit ') {
+        stage('tjobi IdResource: gateway owner ') {
           steps {
             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
               sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-setup.sh tjobi 1 http://tjobi-api-gateway:8080'
-              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobi 1 http://tjobi-api-gateway:8080 "TestApiVisits#testAPICreateVisit,TestApiGateway#testAPIGatewayOwnerHasPetsWithVisits,TestApiVisits#testAPIGetVisitsForMultiplePets,TestApiVisits#testAPIVisitListStructure"'
+              sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-testexecution.sh tjobi 1 http://tjobi-api-gateway:8080 "TestApiOwners#testAPIListOwners"'
             }// EndExecutionStageErrortjobi
             sh '$SCRIPTS_FOLDER/tjoblifecycles/tjob-teardown.sh tjobi 1'
           }// EndStepstjobi

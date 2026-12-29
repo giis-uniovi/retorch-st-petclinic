@@ -27,7 +27,7 @@ BROWSER_IMAGES="${RETORCH_BROWSER_IMAGES:-${BROWSER_IMAGES_CONFIGURED:-$BROWSER_
 BROWSERS_FILE="$DATA_DIR/resources-browsers.csv"
 # TJobs (lower case ids, space separated) that declare a browser resource: only they receive the rows of the browsers.
 # Empty (no TJob declares one): every TJob is a candidate.
-BROWSER_TJOBS='tjoba tjobb tjobc tjobd tjobf'
+BROWSER_TJOBS='tjoba tjobb tjobc tjobd tjobe'
 HEADER="kind;tjobname;stage;item;start;end;cpu_percent;mem_bytes;disk_bytes;image;image_bytes;volume_bytes"
 
 # Converts "1.5GiB" / "12kB" / "0B" into bytes

@@ -25,40 +25,40 @@
     "predecessors" : [ ]
   }, {
     "id" : "tjobe",
-    "stage" : 0,
-    "resources" : [ "gateway", "owner" ],
-    "tests" : [ "TestApiOwners#testAPIListOwners" ],
-    "predecessors" : [ ]
-  }, {
-    "id" : "tjobf",
     "stage" : 1,
     "resources" : [ "frontend", "owner", "web-browser" ],
     "tests" : [ "TestOwners#createNewPetOwner" ],
     "predecessors" : [ "tjobb" ]
   }, {
-    "id" : "tjobg",
+    "id" : "tjobf",
     "stage" : 1,
     "resources" : [ "gateway", "owner" ],
     "tests" : [ "TestApiOwners#testAPICreateOwner", "TestApiGateway#testAPIGatewayOwnerFields", "TestApiOwners#testAPIUpdateOwner" ],
-    "predecessors" : [ "tjobd" ]
+    "predecessors" : [ "tjobb" ]
   }, {
-    "id" : "tjobh",
+    "id" : "tjobg",
     "stage" : 1,
     "resources" : [ "gateway", "owner", "pet" ],
     "tests" : [ "TestApiPets#testAPICreatePet", "TestApiPets#testAPIUpdatePet" ],
-    "predecessors" : [ "tjobc" ]
+    "predecessors" : [ "tjobb" ]
   }, {
-    "id" : "tjobi",
+    "id" : "tjobh",
     "stage" : 1,
     "resources" : [ "gateway", "owner", "pet", "visit" ],
     "tests" : [ "TestApiVisits#testAPICreateVisit", "TestApiGateway#testAPIGatewayOwnerHasPetsWithVisits", "TestApiVisits#testAPIGetVisitsForMultiplePets", "TestApiVisits#testAPIVisitListStructure" ],
-    "predecessors" : [ "tjoba" ]
+    "predecessors" : [ "tjobb" ]
+  }, {
+    "id" : "tjobi",
+    "stage" : 1,
+    "resources" : [ "gateway", "owner" ],
+    "tests" : [ "TestApiOwners#testAPIListOwners" ],
+    "predecessors" : [ "tjobb" ]
   }, {
     "id" : "tjobj",
     "stage" : 2,
     "resources" : [ "gateway", "pet" ],
     "tests" : [ "TestApiPets#testAPIGetPetTypes" ],
-    "predecessors" : [ "tjobi" ]
+    "predecessors" : [ "tjobh" ]
   }, {
     "id" : "tjobk",
     "stage" : 2,
